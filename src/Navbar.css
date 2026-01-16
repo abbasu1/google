@@ -1,0 +1,24 @@
+
+ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: rgb(65, 228, 25);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+a:hover {
+  background-color: #555;
+}
+
+.active-link {
+  background-color: #007bff;
+  color: white;
+}
