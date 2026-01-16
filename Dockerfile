@@ -12,8 +12,15 @@ RUN npm run build
 # ---------- Production stage ----------
 FROM nginx:alpine
 
+# Remove default config
+RUN rm /etc/nginx/conf.d/default.conf
+
+# Copy our config
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+
+# Copy React build
 COPY --from=build /app/dist /usr/share/nginx/html
 
-EXPOSE 80
+EXPOSE 8080
 
 CMD ["nginx", "-g", "daemon off;"]
